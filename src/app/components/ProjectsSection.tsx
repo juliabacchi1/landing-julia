@@ -38,10 +38,6 @@ export default function ProjectsSection() {
       .catch(console.error);
   }, []);
 
-  const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + 3);
-  };
-
   if (!projects.length) return null;
 
   return (

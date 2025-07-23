@@ -20,10 +20,6 @@ export default function PopularTopics() {
     loadTopics();
   }, []);
 
-  function handleLoadMore() {
-    setVisibleCount((prev) => prev + 3);
-  }
-
   return (
     <section className="py-12 px-4 md:px-0">
       <div className="container mx-auto">
