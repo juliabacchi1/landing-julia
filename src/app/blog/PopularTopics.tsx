@@ -82,21 +82,23 @@ export default function PopularTopics() {
           ))}
         </div>
 
-        {/* Sempre mostrar o botão */}
         <div className="mt-12 text-center">
           <button
-            onClick={handleLoadMore}
-            disabled={visibleCount >= topics.length}
+            onClick={() =>
+              visibleCount >= topics.length
+                ? setVisibleCount(3)
+                : setVisibleCount((prev) => prev + 3)
+            }
             className={`border-2 font-medium py-3 px-8 rounded-full transition duration-300 flex items-center mx-auto
-      ${
-        visibleCount >= topics.length
-          ? "border-gray-300 text-gray-400 cursor-not-allowed bg-white"
-          : "border-primary text-primary hover:bg-primary hover:text-white"
-      }
+      border-primary text-primary hover:bg-primary hover:text-white
     `}
           >
-            Ver mais tópicos
-            <ChevronDown className="h-5 w-5 ml-2" />
+            {visibleCount >= topics.length ? "Ver menos" : "Ver mais tópicos"}
+            <ChevronDown
+              className={`h-5 w-5 ml-2 transition-transform duration-300 ${
+                visibleCount >= topics.length ? "rotate-180" : ""
+              }`}
+            />
           </button>
         </div>
       </div>

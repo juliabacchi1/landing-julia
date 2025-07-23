@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { client } from "../../../lib/sanity";
 import { projectsQuery } from "../../../queries/project";
+import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 
 type Project = {
   _id: string;
@@ -28,6 +29,7 @@ const tagColors: { [key: string]: { bg: string; text: string } } = {
 
 export default function ProjectsSection() {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
     client
@@ -35,6 +37,10 @@ export default function ProjectsSection() {
       .then((data: Project[]) => setProjects(data))
       .catch(console.error);
   }, []);
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + 3);
+  };
 
   if (!projects.length) return null;
 
@@ -57,20 +63,20 @@ export default function ProjectsSection() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
+          {projects.slice(0, visibleCount).map((project) => (
             <motion.div
               key={project._id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden "
+              className="bg-white rounded-xl shadow-lg overflow-hidden"
             >
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block "
+                className="block"
               >
                 <div className="relative h-48 w-full">
                   <Image
@@ -111,6 +117,26 @@ export default function ProjectsSection() {
               </a>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <button
+            onClick={() =>
+              visibleCount >= projects.length
+                ? setVisibleCount(3)
+                : setVisibleCount((prev) => prev + 3)
+            }
+            className={`border-2 font-medium py-3 px-8 rounded-full transition duration-300 flex items-center mx-auto
+      border-primary text-primary hover:bg-primary hover:text-white
+    `}
+          >
+            {visibleCount >= projects.length ? "Ver menos" : "Ver mais"}
+            <ChevronDown
+              className={`h-5 w-5 ml-2 transition-transform duration-300 ${
+                visibleCount >= projects.length ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </div>
       </div>
     </section>
